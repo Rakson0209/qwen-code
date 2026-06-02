@@ -52,13 +52,8 @@ export async function generateSessionRecap(
       return null;
     }
 
-    const fullHistory = geminiClient.getChat().getHistory();
-    if (fullHistory.length < 2) {
-      debugLogger.debug(
-        `recap skipped: history too short (${fullHistory.length} messages)`,
-      );
-      return null;
-    }
+    const fullHistory = geminiClient.getHistoryShallow();
+    if (fullHistory.length < 2) return null;
 
     const dialog = filterToDialog(fullHistory);
     const recentHistory = takeRecentDialog(dialog, RECENT_MESSAGE_WINDOW);
